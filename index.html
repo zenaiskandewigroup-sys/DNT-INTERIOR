@@ -265,14 +265,14 @@
       },
       portfolio: {
         title: "A closer look at spaces and possibilities.",
-        intro: "Setiap gambar menampilkan satu inspirasi ruang tersendiri. Detail dan kategori dapat diperbarui sesuai dokumentasi proyek yang tersedia.",
+        intro: "Dokumentasi proyek interior yang dirancang dan dikerjakan sesuai kebutuhan setiap ruang.",
         items: [
-          { title: "The Living Space", category: "Living Room · Interior", location: "Interior Inspiration", year: "01", alt: "Inspirasi desain ruang keluarga dengan komposisi furnitur dan pencahayaan hangat" },
-          { title: "A Quiet Retreat", category: "Bedroom · Interior", location: "Interior Inspiration", year: "02", alt: "Inspirasi kamar tidur bernuansa natural dan tenang" },
-          { title: "Gather Around", category: "Dining Area · Interior", location: "Interior Inspiration", year: "03", alt: "Inspirasi ruang makan dengan material dan detail interior natural" },
-          { title: "The Modern Kitchen", category: "Kitchen · Interior", location: "Interior Inspiration", year: "04", alt: "Inspirasi desain dapur modern dengan penyimpanan terintegrasi" },
-          { title: "A Welcoming Corner", category: "Commercial · Interior", location: "Interior Inspiration", year: "05", alt: "Inspirasi area komersial dengan suasana yang hangat dan tertata" },
-          { title: "Details in Balance", category: "Interior Detail · Material", location: "Interior Inspiration", year: "06", alt: "Detail material, tekstur, dan finishing interior" }
+          { title: "Warm Modern Bedroom", category: "Master Bedroom · Interior", location: "", year: "01", alt: "Desain kamar tidur modern hangat dengan backdrop panel kayu, aksen marmer, kisi-kisi vertikal, dan pencahayaan LED tersembunyi." },
+          { title: "Custom Bed Wall", category: "Bedroom Backdrop · Built-In", location: "", year: "02", alt: "Desain dinding headboard kamar tidur custom berpanel kayu lengkung dengan pencahayaan LED hangat dan kabinet penyimpanan terintegrasi." },
+          { title: "Fluted TV Backdrop", category: "TV Wall · Living Area", location: "", year: "03", alt: "Backdrop TV dengan panel kayu kisi-kisi vertikal, rak ambalan berlampu LED hangat, rak pajangan terbuka, dan kabinet credenza bawah." },
+          { title: "Integrated Living & Storage", category: "TV Wall & Wardrobe · Custom", location: "", year: "04", alt: "Ruang terintegrasi yang memadukan backdrop TV berpanel kayu berlampu LED dengan lemari penyimpanan full-plafon senada." },
+          { title: "Warm Wood Kitchen Set", category: "Kitchen Set · Built-In", location: "", year: "05", alt: "Desain kitchen set modern kombinasi motif kayu hangat dan kabinet putih glossy lengkap dengan ruang kulkas dua pintu dan dispenser galon bawah." },
+          { title: "Minimalist Vanity Corner", category: "Dressing Table · Wardrobe", location: "", year: "06", alt: "Area meja rias minimalis berlapis putih glossy dengan cermin berlampu LED berbingkai kisi kayu, laci kaca organizer, dan kabinet pajangan kaca." }
         ]
       },
       process: {
@@ -398,7 +398,7 @@
       <article class="package-card ${item.featured ? "featured" : ""}"><div class="package-top"><span>0${i + 1} / APPROACH</span>${item.featured ? '<span class="popular-label">FEATURED</span>' : ""}</div><p class="package-subtitle">${item.subtitle}</p><h3>${item.name}</h3><p class="package-description">${item.description}</p><div class="package-rule"></div><ul>${item.features.map(feature => `<li>${feature}</li>`).join("")}</ul><a class="package-link" href="${waUrl(`Halo ${CLIENT.brand.name}, saya ingin bertanya mengenai ${item.name}.`)}" target="_blank" rel="noreferrer">Discuss this service <span>↗</span></a></article>`).join("");
 
     document.getElementById("portfolioGrid").innerHTML = CLIENT.portfolio.items.map((item, i) => `
-      <article class="portfolio-card"><div class="photo portfolio-image"><div class="photo-fallback"><span>UPLOAD FOTO PORTFOLIO ${i + 1}</span><small>${CLIENT.images.portfolio[i] || "gambar/gallery-" + (i + 1) + ".jpg"}</small></div><img src="${CLIENT.images.portfolio[i] || ""}" alt="${item.alt}" onerror="this.style.display='none'"></div><div class="portfolio-meta"><div><h3>${item.title}</h3><p>${item.category} <span>·</span> ${item.location}</p></div><span>${item.year}</span></div></article>`).join("");
+      <article class="portfolio-card"><div class="photo portfolio-image"><div class="photo-fallback"><span>UPLOAD FOTO PORTFOLIO ${i + 1}</span><small>${CLIENT.images.portfolio[i] || "gambar/gallery-" + (i + 1) + ".jpg"}</small></div><img src="${CLIENT.images.portfolio[i] || ""}" alt="${item.alt}" onerror="this.style.display='none'"></div><div class="portfolio-meta"><div><h3>${item.title}</h3><p>${item.category}${item.location ? ` <span>·</span> ${item.location}` : ""}</p></div><span>${item.year}</span></div></article>`).join("");
 
     document.getElementById("processGrid").innerHTML = CLIENT.process.steps.map((step, i) => `
       <article class="process-step"><span>0${i + 1}</span><div><h3>${step.title}</h3><p>${step.description}</p></div></article>`).join("");
